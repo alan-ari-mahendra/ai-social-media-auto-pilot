@@ -2,89 +2,110 @@
 
 import { useActionState } from 'react'
 import Link from 'next/link'
+
 import { signup } from '@/app/actions/auth'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
 
 export default function RegisterPage() {
   const [state, formAction, pending] = useActionState(signup, undefined)
 
   return (
-    <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle className="text-2xl">Create an account</CardTitle>
-        <CardDescription>
-          Enter your details below to get started.
-        </CardDescription>
-      </CardHeader>
-      <form action={formAction}>
-        <CardContent className="flex flex-col gap-4">
+    <div className="flex w-full max-w-100 flex-col gap-5 rounded-panel border border-border bg-card p-7 shadow-[0_1px_2px_rgb(15_23_42_/_0.04),0_20px_40px_-32px_rgb(15_23_42_/_0.3)]">
+      <div className="flex flex-col gap-1.25">
+        <span className="inline-flex h-5.5 w-fit items-center rounded-full bg-destructive-muted px-2.25 text-[11px] font-semibold text-destructive">
+          FREE — NO CARD
+        </span>
+        <h1 className="mt-2 text-[22px] font-semibold tracking-tight">
+          Create your account
+        </h1>
+        <p className="text-[13.5px] text-muted-foreground">
+          Three drafts a day, written in your brand&apos;s voice.
+        </p>
+      </div>
+
+      <form action={formAction} className="flex flex-col gap-5">
+        <div className="flex flex-col gap-3.5">
           {state?.message && (
-            <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
+            <p className="rounded-lg border border-destructive-border bg-destructive-muted px-3 py-2 text-sm text-destructive">
               {state.message}
             </p>
           )}
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="name">Name</Label>
-            <Input id="name" name="name" placeholder="John Doe" required />
+
+          <div className="flex flex-col gap-1.75">
+            <Label htmlFor="name" className="text-[13px]">
+              Name
+            </Label>
+            <Input
+              id="name"
+              name="name"
+              autoComplete="name"
+              placeholder="John"
+              className="h-10.5"
+              required
+            />
             {state?.errors?.name && (
               <p className="text-xs text-destructive">{state.errors.name[0]}</p>
             )}
           </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="email">Email</Label>
+
+          <div className="flex flex-col gap-1.75">
+            <Label htmlFor="email" className="text-[13px]">
+              Email
+            </Label>
             <Input
               id="email"
               name="email"
               type="email"
-              placeholder="john@example.com"
+              autoComplete="email"
+              placeholder="you@company.com"
+              className="h-10.5"
               required
             />
             {state?.errors?.email && (
-              <p className="text-xs text-destructive">
-                {state.errors.email[0]}
-              </p>
+              <p className="text-xs text-destructive">{state.errors.email[0]}</p>
             )}
           </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="password">Password</Label>
+
+          <div className="flex flex-col gap-1.75">
+            <Label htmlFor="password" className="text-[13px]">
+              Password
+            </Label>
             <Input
               id="password"
               name="password"
               type="password"
+              autoComplete="new-password"
               placeholder="••••••••"
+              className="h-10.5"
               required
             />
-            {state?.errors?.password && (
+            {state?.errors?.password ? (
               <ul className="list-disc pl-4 text-xs text-destructive">
                 {state.errors.password.map((err) => (
                   <li key={err}>{err}</li>
                 ))}
               </ul>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                8+ characters, at least one letter and one number.
+              </p>
             )}
           </div>
-        </CardContent>
-        <CardFooter className="flex flex-col gap-3">
-          <Button type="submit" className="w-full" disabled={pending}>
-            {pending ? 'Creating account...' : 'Create account'}
-          </Button>
-          <p className="text-sm text-muted-foreground">
-            Already have an account?{' '}
-            <Link href="/login" className="font-medium underline underline-offset-4">
-              Sign in
-            </Link>
-          </p>
-        </CardFooter>
+        </div>
+
+        <Button type="submit" size="lg" className="w-full" disabled={pending}>
+          {pending ? 'Creating account…' : 'Create account'}
+        </Button>
       </form>
-    </Card>
+
+      <p className="text-center text-[13px] text-muted-foreground">
+        Already have an account?{' '}
+        <Link href="/login" className="font-semibold text-primary hover:underline">
+          Sign in
+        </Link>
+      </p>
+    </div>
   )
 }

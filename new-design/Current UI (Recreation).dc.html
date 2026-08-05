@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #f4f4f5; font-family: Geist, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: oklch(0.145 0 0); }
+  a:hover { color: oklch(0.145 0 0); }
+  @keyframes recPulse { 50% { opacity: .5 } }
+</style>
+</helmet>
+<div style="padding: 48px; display: flex; flex-direction: column; gap: 56px; width: max-content;">
+
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <div style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: oklch(0.145 0 0);">Current UI — recreation</div>
+    <div style="font-size: 14px; color: oklch(0.556 0 0); max-width: 720px;">Recreated from <code style="font-family: 'Geist Mono', monospace; font-size: 13px;">alan-ari-mahendra/ai-social-media-auto-pilot@master</code> — shadcn <code style="font-family: 'Geist Mono', monospace; font-size: 13px;">base-nova</code> style, neutral base color, Geist type, <code style="font-family: 'Geist Mono', monospace; font-size: 13px;">--radius: 0.625rem</code>.</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: baseline; gap: 10px;">
+      <div style="font-size: 15px; font-weight: 600; color: oklch(0.145 0 0);">Landing</div>
+      <div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: oklch(0.556 0 0);">src/app/page.tsx</div>
+    </div>
+    <div style="width: 1280px; background: oklch(1 0 0); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06); overflow: hidden;">
+      <div style="display: flex; min-height: 640px; flex-direction: column; align-items: center; justify-content: center; padding: 0 16px;">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center;">
+          <h1 style="margin: 0; font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em; color: oklch(0.145 0 0);">AI Social Media Auto Pilot</h1>
+          <p style="margin: 0; max-width: 448px; font-size: 18px; line-height: 28px; color: oklch(0.556 0 0);">Automate your social media presence with the power of AI. Schedule, create, and manage content effortlessly.</p>
+          <div style="display: flex; gap: 16px;">
+            <a href="#" style="display: inline-flex; height: 32px; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; border: 1px solid transparent; padding: 0 10px; font-size: 14px; font-weight: 500; text-decoration: none; background: oklch(0.205 0 0); color: oklch(0.985 0 0);" style-hover="background: oklch(0.205 0 0 / 0.8);">Get Started</a>
+            <a href="#" style="display: inline-flex; height: 32px; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; border: 1px solid oklch(0.922 0 0); padding: 0 10px; font-size: 14px; font-weight: 500; text-decoration: none; background: oklch(1 0 0); color: oklch(0.145 0 0);" style-hover="background: oklch(0.97 0 0);">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 40px; align-items: flex-start;">
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: baseline; gap: 10px;">
+        <div style="font-size: 15px; font-weight: 600; color: oklch(0.145 0 0);">Sign in</div>
+        <div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: oklch(0.556 0 0);">(auth)/login/page.tsx</div>
+      </div>
+      <div style="width: 620px; background: oklch(1 0 0); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06); display: flex; min-height: 520px; flex-direction: column; align-items: center; justify-content: center; padding: 32px 16px;">
+        <div style="width: 100%; max-width: 384px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; border-radius: 14px; background: oklch(1 0 0); padding: 16px 0 0; font-size: 14px; color: oklch(0.145 0 0); box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1);">
+          <div style="display: grid; auto-rows: min-content; align-items: start; gap: 4px; padding: 0 16px;">
+            <div style="font-size: 24px; line-height: 32px; font-weight: 500;">Sign in</div>
+            <div style="font-size: 14px; color: oklch(0.556 0 0);">Enter your email and password to access your account.</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px; padding: 0 16px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1; font-weight: 500;">Email</label>
+              <input type="email" placeholder="john@example.com" style="height: 32px; width: 100%; min-width: 0; border-radius: 10px; border: 1px solid oklch(0.922 0 0); background: transparent; padding: 4px 10px; font-size: 14px; font-family: inherit; color: oklch(0.145 0 0); outline: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1; font-weight: 500;">Password</label>
+              <input type="password" placeholder="••••••••" style="height: 32px; width: 100%; min-width: 0; border-radius: 10px; border: 1px solid oklch(0.922 0 0); background: transparent; padding: 4px 10px; font-size: 14px; font-family: inherit; color: oklch(0.145 0 0); outline: none;">
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; align-items: center; border-top: 1px solid oklch(0.922 0 0); background: oklch(0.97 0 0 / 0.5); padding: 16px; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px;">
+            <button style="display: inline-flex; width: 100%; height: 32px; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; border: 1px solid transparent; background: oklch(0.205 0 0); color: oklch(0.985 0 0); font-size: 14px; font-weight: 500; font-family: inherit; cursor: pointer;" style-hover="background: oklch(0.205 0 0 / 0.8);">Sign in</button>
+            <p style="margin: 0; font-size: 14px; color: oklch(0.556 0 0);">Don't have an account? <a href="#" style="font-weight: 500; text-decoration: underline; text-underline-offset: 4px;">Get started</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: baseline; gap: 10px;">
+        <div style="font-size: 15px; font-weight: 600; color: oklch(0.145 0 0);">Create account</div>
+        <div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: oklch(0.556 0 0);">(auth)/register/page.tsx</div>
+      </div>
+      <div style="width: 620px; background: oklch(1 0 0); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06); display: flex; min-height: 520px; flex-direction: column; align-items: center; justify-content: center; padding: 32px 16px;">
+        <div style="width: 100%; max-width: 384px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; border-radius: 14px; background: oklch(1 0 0); padding: 16px 0 0; font-size: 14px; color: oklch(0.145 0 0); box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1);">
+          <div style="display: grid; auto-rows: min-content; align-items: start; gap: 4px; padding: 0 16px;">
+            <div style="font-size: 24px; line-height: 32px; font-weight: 500;">Create an account</div>
+            <div style="font-size: 14px; color: oklch(0.556 0 0);">Enter your details below to get started.</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px; padding: 0 16px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1; font-weight: 500;">Name</label>
+              <input placeholder="John Doe" style="height: 32px; width: 100%; min-width: 0; border-radius: 10px; border: 1px solid oklch(0.922 0 0); background: transparent; padding: 4px 10px; font-size: 14px; font-family: inherit; color: oklch(0.145 0 0); outline: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1; font-weight: 500;">Email</label>
+              <input type="email" placeholder="john@example.com" style="height: 32px; width: 100%; min-width: 0; border-radius: 10px; border: 1px solid oklch(0.922 0 0); background: transparent; padding: 4px 10px; font-size: 14px; font-family: inherit; color: oklch(0.145 0 0); outline: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1; font-weight: 500;">Password</label>
+              <input type="password" placeholder="••••••••" style="height: 32px; width: 100%; min-width: 0; border-radius: 10px; border: 1px solid oklch(0.922 0 0); background: transparent; padding: 4px 10px; font-size: 14px; font-family: inherit; color: oklch(0.145 0 0); outline: none;">
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; align-items: center; border-top: 1px solid oklch(0.922 0 0); background: oklch(0.97 0 0 / 0.5); padding: 16px; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px;">
+            <button style="display: inline-flex; width: 100%; height: 32px; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; border: 1px solid transparent; background: oklch(0.205 0 0); color: oklch(0.985 0 0); font-size: 14px; font-weight: 500; font-family: inherit; cursor: pointer;" style-hover="background: oklch(0.205 0 0 / 0.8);">Create account</button>
+            <p style="margin: 0; font-size: 14px; color: oklch(0.556 0 0);">Already have an account? <a href="#" style="font-weight: 500; text-decoration: underline; text-underline-offset: 4px;">Sign in</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: baseline; gap: 10px;">
+      <div style="font-size: 15px; font-weight: 600; color: oklch(0.145 0 0);">Dashboard — brand profile form (no profile yet)</div>
+      <div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: oklch(0.556 0 0);">dashboard-client.tsx + brand-profile-form.tsx</div>
+    </div>
+    <div style="width: 1280px; background: oklch(1 0 0); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06); overflow: hidden;">
+      <div style="border-bottom: 1px solid oklch(0.922 0 0);">
+        <div style="margin: 0 auto; display: flex; max-width: 1024px; align-items: center; justify-content: space-between; padding: 12px 16px;">
+          <span style="font-size: 14px; font-weight: 600; color: oklch(0.145 0 0);">AI Social Media Auto-Pilot</span>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 14px; color: oklch(0.556 0 0);">Alan Ari</span>
+            <button style="display: inline-flex; height: 28px; align-items: center; justify-content: center; gap: 4px; border-radius: 8px; border: 1px solid oklch(0.922 0 0); background: oklch(1 0 0); padding: 0 10px; font-size: 12.8px; font-weight: 500; font-family: inherit; color: oklch(0.145 0 0); cursor: pointer;" style-hover="background: oklch(0.97 0 0);">View Drafts</button>
+            <button style="display: inline-flex; height: 28px; align-items: center; justify-content: center; gap: 4px; border-radius: 8px; border: 1px solid oklch(0.922 0 0); background: oklch(1 0 0); padding: 0 10px; font-size: 12.8px; font-weight: 500; font-family: inherit; color: oklch(0.145 0 0); cursor: pointer;" style-hover="background: oklch(0.97 0 0);">Sign out</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin: 0 auto; max-width: 1024px; padding: 32px 16px; display: flex; flex-direction: column; align-items: center; gap: 32px;">
+        <div style="width: 100%; max-width: 512px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; border-radius: 14px; background: oklch(1 0 0); padding: 16px 0; font-size: 14px; color: oklch(0.145 0 0); box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1);">
+          <div style="display: grid; auto-rows: min-content; align-items: start; gap: 4px; padding: 0 16px;">
+            <div style="font-size: 16px; line-height: 1.375; font-weight: 500;">Brand Profile</div>
+            <div style="font-size: 14px; color: oklch(0.556 0 0);">Set up your brand to start generating content.</div>
+          </div>
+          <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: 14px; line-height: 1; font-weight: 500;">Niche / Industry</label>
+              <input placeholder="e.g. fashion, food, tech" style="height: 32px; width: 100%; border-radius: 10px; border: 1px solid oklch(0.922 0 0); background: transparent; padding: 4px 10px; font-size: 14px; font-family: inherit; outline: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: 14px; line-height: 1; font-weight: 500;">Tone of Voice</label>
+              <input placeholder="e.g. casual, professional, playful" style="height: 32px; width: 100%; border-radius: 10px; border: 1px solid oklch(0.922 0 0); background: transparent; padding: 4px 10px; font-size: 14px; font-family: inherit; outline: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: 14px; line-height: 1; font-weight: 500;">Target Audience</label>
+              <input placeholder="e.g. millennials interested in sustainable fashion" style="height: 32px; width: 100%; border-radius: 10px; border: 1px solid oklch(0.922 0 0); background: transparent; padding: 4px 10px; font-size: 14px; font-family: inherit; outline: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: 14px; line-height: 1; font-weight: 500;">Visual Preference</label>
+              <textarea placeholder="e.g. clean minimalist, bright colors, dark moody" style="min-height: 64px; width: 100%; border-radius: 10px; border: 1px solid oklch(0.922 0 0); background: transparent; padding: 8px 10px; font-size: 14px; font-family: inherit; outline: none; resize: vertical;"></textarea>
+            </div>
+            <button style="display: inline-flex; width: 100%; height: 32px; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid transparent; background: oklch(0.205 0 0); color: oklch(0.985 0 0); font-size: 14px; font-weight: 500; font-family: inherit; cursor: pointer;" style-hover="background: oklch(0.205 0 0 / 0.8);">Save &amp; Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: baseline; gap: 10px;">
+      <div style="font-size: 15px; font-weight: 600; color: oklch(0.145 0 0);">Dashboard — content generator, empty state</div>
+      <div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: oklch(0.556 0 0);">draft-generator.tsx</div>
+    </div>
+    <div style="width: 1280px; background: oklch(1 0 0); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06); overflow: hidden;">
+      <div style="border-bottom: 1px solid oklch(0.922 0 0);">
+        <div style="margin: 0 auto; display: flex; max-width: 1024px; align-items: center; justify-content: space-between; padding: 12px 16px;">
+          <span style="font-size: 14px; font-weight: 600; color: oklch(0.145 0 0);">AI Social Media Auto-Pilot</span>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 14px; color: oklch(0.556 0 0);">Alan Ari</span>
+            <button style="display: inline-flex; height: 28px; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid oklch(0.922 0 0); background: oklch(1 0 0); padding: 0 10px; font-size: 12.8px; font-weight: 500; font-family: inherit; color: oklch(0.145 0 0); cursor: pointer;" style-hover="background: oklch(0.97 0 0);">View Drafts</button>
+            <button style="display: inline-flex; height: 28px; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid oklch(0.922 0 0); background: oklch(1 0 0); padding: 0 10px; font-size: 12.8px; font-weight: 500; font-family: inherit; color: oklch(0.145 0 0); cursor: pointer;" style-hover="background: oklch(0.97 0 0);">Sign out</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin: 0 auto; max-width: 1024px; padding: 32px 16px; display: flex; flex-direction: column; align-items: center; gap: 32px;">
+        <div style="width: 100%; max-width: 1024px; display: flex; flex-direction: column; gap: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: oklch(0.145 0 0);">Content Generator</h2>
+              <p style="margin: 0; font-size: 14px; color: oklch(0.556 0 0);">Niche: <span style="font-weight: 500;">tech</span> · Tone: <span style="font-weight: 500;">casual</span></p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button style="display: inline-flex; height: 28px; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid oklch(0.922 0 0); background: oklch(1 0 0); padding: 0 10px; font-size: 12.8px; font-weight: 500; font-family: inherit; color: oklch(0.145 0 0); cursor: pointer;" style-hover="background: oklch(0.97 0 0);">Edit Profile</button>
+              <button style="display: inline-flex; height: 32px; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid transparent; background: oklch(0.205 0 0); color: oklch(0.985 0 0); padding: 0 10px; font-size: 14px; font-weight: 500; font-family: inherit; cursor: pointer;" style-hover="background: oklch(0.205 0 0 / 0.8);">Generate Today's Drafts</button>
+            </div>
+          </div>
+          <div style="border-radius: 10px; border: 1px dashed oklch(0.922 0 0); padding: 48px; text-align: center;">
+            <p style="margin: 0; font-size: 14px; color: oklch(0.556 0 0);">Click &quot;Generate Today's Drafts&quot; to create 3 content variations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: baseline; gap: 10px;">
+      <div style="font-size: 15px; font-weight: 600; color: oklch(0.145 0 0);">Dashboard — generating (skeleton)</div>
+      <div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: oklch(0.556 0 0);">draft-generator.tsx · loading branch</div>
+    </div>
+    <div style="width: 1280px; background: oklch(1 0 0); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06); overflow: hidden;">
+      <div style="margin: 0 auto; max-width: 1024px; padding: 32px 16px; display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: oklch(0.145 0 0);">Content Generator</h2>
+            <p style="margin: 0; font-size: 14px; color: oklch(0.556 0 0);">Niche: <span style="font-weight: 500;">tech</span> · Tone: <span style="font-weight: 500;">casual</span></p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button style="display: inline-flex; height: 28px; align-items: center; border-radius: 8px; border: 1px solid oklch(0.922 0 0); background: oklch(1 0 0); padding: 0 10px; font-size: 12.8px; font-weight: 500; font-family: inherit; color: oklch(0.145 0 0);">Edit Profile</button>
+            <button style="display: inline-flex; height: 32px; align-items: center; border-radius: 10px; border: 1px solid transparent; background: oklch(0.205 0 0); color: oklch(0.985 0 0); padding: 0 10px; font-size: 14px; font-weight: 500; font-family: inherit; opacity: .5;">Generating...</button>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+          <div style="display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: oklch(1 0 0); padding: 16px 0; box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1);">
+            <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="height: 192px; width: 100%; border-radius: 8px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              <div style="height: 16px; width: 100%; border-radius: 8px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              <div style="height: 16px; width: 75%; border-radius: 8px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              <div style="display: flex; gap: 8px;">
+                <div style="height: 20px; width: 64px; border-radius: 9999px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+                <div style="height: 20px; width: 64px; border-radius: 9999px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: oklch(1 0 0); padding: 16px 0; box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1);">
+            <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="height: 192px; width: 100%; border-radius: 8px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              <div style="height: 16px; width: 100%; border-radius: 8px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              <div style="height: 16px; width: 75%; border-radius: 8px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              <div style="display: flex; gap: 8px;">
+                <div style="height: 20px; width: 64px; border-radius: 9999px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+                <div style="height: 20px; width: 64px; border-radius: 9999px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: oklch(1 0 0); padding: 16px 0; box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1);">
+            <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="height: 192px; width: 100%; border-radius: 8px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              <div style="height: 16px; width: 100%; border-radius: 8px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              <div style="height: 16px; width: 75%; border-radius: 8px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              <div style="display: flex; gap: 8px;">
+                <div style="height: 20px; width: 64px; border-radius: 9999px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+                <div style="height: 20px; width: 64px; border-radius: 9999px; background: oklch(0.97 0 0); animation: recPulse 2s cubic-bezier(.4,0,.6,1) infinite;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: baseline; gap: 10px;">
+      <div style="font-size: 15px; font-weight: 600; color: oklch(0.145 0 0);">Dashboard — 3 generated variations</div>
+      <div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: oklch(0.556 0 0);">draft-generator.tsx · results branch</div>
+    </div>
+    <div style="width: 1280px; background: oklch(1 0 0); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06); overflow: hidden;">
+      <div style="margin: 0 auto; max-width: 1024px; padding: 32px 16px; display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: oklch(0.145 0 0);">Content Generator</h2>
+            <p style="margin: 0; font-size: 14px; color: oklch(0.556 0 0);">Niche: <span style="font-weight: 500;">tech</span> · Tone: <span style="font-weight: 500;">casual</span></p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button style="display: inline-flex; height: 28px; align-items: center; border-radius: 8px; border: 1px solid oklch(0.922 0 0); background: oklch(1 0 0); padding: 0 10px; font-size: 12.8px; font-weight: 500; font-family: inherit; color: oklch(0.145 0 0); cursor: pointer;" style-hover="background: oklch(0.97 0 0);">Edit Profile</button>
+            <button style="display: inline-flex; height: 32px; align-items: center; border-radius: 10px; border: 1px solid transparent; background: oklch(0.205 0 0); color: oklch(0.985 0 0); padding: 0 10px; font-size: 14px; font-weight: 500; font-family: inherit; cursor: pointer;" style-hover="background: oklch(0.205 0 0 / 0.8);">Generate Today's Drafts</button>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 16px; overflow: hidden; border-radius: 14px; background: oklch(1 0 0); padding: 16px 0; font-size: 14px; box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1);">
+            <div style="padding: 0 16px; padding-bottom: 0;">
+              <div style="font-size: 14px; font-weight: 500; color: oklch(0.556 0 0);">Variation 1</div>
+            </div>
+            <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 12px; margin-top: -8px;">
+              <div style="position: relative; height: 192px; width: 100%; overflow: hidden; border-radius: 8px; background: oklch(0.97 0 0);">
+                <img src="https://picsum.photos/seed/bufferai1/600/400" alt="Draft 1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <p style="margin: 0; font-size: 14px; line-height: 1.625; color: oklch(0.145 0 0);">Shipping fast doesn't mean shipping sloppy. Here's the 3-step review loop our team runs before every deploy — it takes 12 minutes and has cut our rollbacks by half.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#devtools</span>
+                <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#shipfast</span>
+                <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#codereview</span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px; overflow: hidden; border-radius: 14px; background: oklch(1 0 0); padding: 16px 0; font-size: 14px; box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1);">
+            <div style="padding: 0 16px;">
+              <div style="font-size: 14px; font-weight: 500; color: oklch(0.556 0 0);">Variation 2</div>
+            </div>
+            <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 12px; margin-top: -8px;">
+              <div style="position: relative; height: 192px; width: 100%; overflow: hidden; border-radius: 8px; background: oklch(0.97 0 0);">
+                <img src="https://picsum.photos/seed/bufferai2/600/400" alt="Draft 2" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <p style="margin: 0; font-size: 14px; line-height: 1.625; color: oklch(0.145 0 0);">We replaced our weekly status meeting with a 6-line automation. Nobody misses it. Here's the exact workflow, free to copy.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#automation</span>
+                <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#n8n</span>
+                <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#nomoremeetings</span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px; overflow: hidden; border-radius: 14px; background: oklch(1 0 0); padding: 16px 0; font-size: 14px; box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1);">
+            <div style="padding: 0 16px;">
+              <div style="font-size: 14px; font-weight: 500; color: oklch(0.556 0 0);">Variation 3</div>
+            </div>
+            <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 12px; margin-top: -8px;">
+              <div style="position: relative; height: 192px; width: 100%; overflow: hidden; border-radius: 8px; background: oklch(0.97 0 0);">
+                <img src="https://picsum.photos/seed/bufferai3/600/400" alt="Draft 3" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <p style="margin: 0; font-size: 14px; line-height: 1.625; color: oklch(0.145 0 0);">Your first 1,000 users won't come from a launch post. They come from showing up for 90 days straight. Consistency is a system, not a mood.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#buildinpublic</span>
+                <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#saas</span>
+                <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#growth</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: baseline; gap: 10px;">
+      <div style="font-size: 15px; font-weight: 600; color: oklch(0.145 0 0);">Generated Drafts + detail dialog</div>
+      <div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: oklch(0.556 0 0);">dashboard/drafts/page.tsx + drafts-list.tsx</div>
+    </div>
+    <div style="width: 1280px; position: relative; background: oklch(1 0 0); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06); overflow: hidden;">
+      <div style="border-bottom: 1px solid oklch(0.922 0 0);">
+        <div style="margin: 0 auto; display: flex; max-width: 1024px; align-items: center; justify-content: space-between; padding: 12px 16px;">
+          <span style="font-size: 14px; font-weight: 600; color: oklch(0.145 0 0);">AI Social Media Auto-Pilot</span>
+          <button style="display: inline-flex; height: 28px; align-items: center; border-radius: 8px; border: 1px solid oklch(0.922 0 0); background: oklch(1 0 0); padding: 0 10px; font-size: 12.8px; font-weight: 500; font-family: inherit; color: oklch(0.145 0 0); cursor: pointer;" style-hover="background: oklch(0.97 0 0);">Back to Dashboard</button>
+        </div>
+      </div>
+      <div style="margin: 0 auto; max-width: 1024px; padding: 32px 16px;">
+        <div style="margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; color: oklch(0.145 0 0);">Generated Drafts</h1>
+            <p style="margin: 0; font-size: 14px; color: oklch(0.556 0 0);">6 drafts — click card for detail</p>
+          </div>
+          <button style="display: inline-flex; height: 28px; align-items: center; border-radius: 8px; border: 1px solid transparent; background: oklch(0.205 0 0); color: oklch(0.985 0 0); padding: 0 10px; font-size: 12.8px; font-weight: 500; font-family: inherit; cursor: pointer;" style-hover="background: oklch(0.205 0 0 / 0.8);">Generate More</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+          <sc-for list="{{ historyCards }}" as="card" hint-placeholder-count="6">
+            <div style="display: flex; flex-direction: column; gap: 16px; overflow: hidden; border-radius: 14px; background: oklch(1 0 0); padding: 16px 0; font-size: 14px; box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1); cursor: pointer; transition: box-shadow .15s;" style-hover="box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1), 0 0 0 1px oklch(0.145 0 0 / 0.1);">
+              <div style="padding: 0 16px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 500; color: oklch(0.556 0 0);">
+                <span>Draft #{{ card.id }}</span>
+                <span>{{ card.date }}</span>
+              </div>
+              <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 12px; margin-top: -8px;">
+                <div style="position: relative; height: 192px; width: 100%; overflow: hidden; border-radius: 8px; background: oklch(0.97 0 0);">
+                  <img src="{{ card.img }}" alt="Draft" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <p style="margin: 0; font-size: 14px; line-height: 1.625; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: oklch(0.145 0 0);">{{ card.caption }}</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                  <sc-for list="{{ card.tags }}" as="tag" hint-placeholder-count="2">
+                    <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">{{ tag }}</span>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="position: absolute; inset: 0; background: rgba(0,0,0,.1); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center;">
+        <div style="width: 100%; max-width: 512px; display: grid; gap: 16px; border-radius: 14px; background: oklch(1 0 0); padding: 16px; font-size: 14px; color: oklch(0.145 0 0); box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.1); position: relative;">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-right: 24px; font-size: 16px; line-height: 1; font-weight: 500;">
+              <span>Draft #24</span>
+              <span style="font-size: 12px; font-weight: 400; color: oklch(0.556 0 0);">3 Agustus 2026</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 8px; background: oklch(0.97 0 0);">
+              <img src="https://picsum.photos/seed/bufferai1/800/800" alt="Draft 24" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.625;">Shipping fast doesn't mean shipping sloppy. Here's the 3-step review loop our team runs before every deploy — it takes 12 minutes and has cut our rollbacks by half.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+              <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#devtools</span>
+              <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#shipfast</span>
+              <span style="display: inline-flex; height: 20px; align-items: center; border-radius: 26px; background: oklch(0.97 0 0); padding: 2px 8px; font-size: 12px; font-weight: 500; color: oklch(0.205 0 0);">#codereview</span>
+            </div>
+          </div>
+          <button style="position: absolute; top: 8px; right: 8px; display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid transparent; background: transparent; color: oklch(0.145 0 0); cursor: pointer;" style-hover="background: oklch(0.97 0 0);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const captions = [
+      "Shipping fast doesn't mean shipping sloppy. Here's the 3-step review loop our team runs before every deploy — it takes 12 minutes and has cut our rollbacks by half.",
+      "We replaced our weekly status meeting with a 6-line automation. Nobody misses it. Here's the exact workflow, free to copy.",
+      "Your first 1,000 users won't come from a launch post. They come from showing up for 90 days straight. Consistency is a system, not a mood.",
+      "Hot take: your onboarding is too long. Every extra field costs you ~7% of signups. We deleted four and conversion went up 19%.",
+      "The best debugging tool is still a second pair of eyes. Second best: logging that tells you what you actually did, not what you meant to do.",
+      "Built a tiny internal dashboard this week. Took 3 hours, saved the team 6 hours a week. That math never stops being satisfying."
+    ];
+    const tags = [
+      ['#devtools', '#shipfast', '#codereview'],
+      ['#automation', '#n8n', '#nomoremeetings'],
+      ['#buildinpublic', '#saas', '#growth'],
+      ['#onboarding', '#ux', '#conversion'],
+      ['#debugging', '#engineering'],
+      ['#internaltools', '#productivity']
+    ];
+    const dates = ['3 Agu 2026', '2 Agu 2026', '2 Agu 2026', '1 Agu 2026', '31 Jul 2026', '30 Jul 2026'];
+    return {
+      historyCards: captions.map((caption, i) => ({
+        id: 24 - i, caption, tags: tags[i], date: dates[i],
+        img: 'https://picsum.photos/seed/bufferai' + (i + 1) + '/600/400'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

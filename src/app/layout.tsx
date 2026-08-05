@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Social Media Auto Pilot",
-  description: "Automate your social media presence with AI",
+  title: "BufferAI — AI Social Media Auto-Pilot",
+  description:
+    "Three on-brand caption variations a day with matching visuals, published for you.",
 };
 
 export default function RootLayout({

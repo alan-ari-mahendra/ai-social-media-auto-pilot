@@ -2,11 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import { jwtVerify } from 'jose'
 
 const secret = new TextEncoder().encode(process.env.SESSION_SECRET!)
-const protectedRoutes = ['/dashboard']
 
-export default async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname
-  const isProtected = protectedRoutes.includes(path)
+  // Prefix match: /dashboard now has brand, accounts and history sub-routes.
+  const isProtected = path === '/dashboard' || path.startsWith('/dashboard/')
   const isPublicAuth = ['/login', '/register'].includes(path)
 
   const token = req.cookies.get('session')?.value
