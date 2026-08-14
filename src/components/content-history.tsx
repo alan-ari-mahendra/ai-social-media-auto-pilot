@@ -23,6 +23,9 @@ import {
 import { useToast } from '@/components/ui/toast'
 import { PlatformBadge } from '@/components/platform-icon'
 import { PublishModal, type PublishTarget } from '@/components/publish-modal'
+import { MarkPostedModal, type MarkPostedTarget } from '@/components/mark-posted-modal'
+import { CarouselViewer } from '@/components/carousel-viewer'
+import { CONTENT_TYPE_META } from '@/components/content-type'
 import type { DraftRow, DraftStats, DraftsPage } from '@/app/actions/drafts'
 import { SOCIAL_PLATFORMS, type SocialPlatform } from '@/lib/schema'
 import { cn } from '@/lib/utils'
@@ -80,6 +83,7 @@ export function ContentHistory({
   const [term, setTerm] = React.useState(search)
   const [selected, setSelected] = React.useState<DraftRow | null>(null)
   const [publishTarget, setPublishTarget] = React.useState<PublishTarget | null>(null)
+  const [markPostedTarget, setMarkPostedTarget] = React.useState<MarkPostedTarget | null>(null)
 
   const navigate = React.useCallback(
     (updates: Record<string, string | null>) => {
@@ -229,16 +233,41 @@ export function ContentHistory({
                     </div>
                   </td>
                   <td className="w-13 px-3 py-3 align-middle">
-                    <div className="relative size-11 overflow-hidden rounded-[10px] bg-muted">
-                      {row.imageUrl && (
-                        <Image
-                          src={row.imageUrl}
-                          alt=""
-                          fill
-                          sizes="44px"
-                          className="object-cover"
-                        />
-                      )}
+                    <div className="relative flex size-11 items-center justify-center overflow-hidden rounded-[10px] bg-muted">
+                      {(() => {
+                        const cover =
+                          row.contentType === 'carousel' ? row.imageUrls[0] : row.imageUrl
+
+                        if (cover) {
+                          return (
+                            <>
+                              <Image
+                                src={cover}
+                                alt=""
+                                fill
+                                sizes="44px"
+                                className="object-cover"
+                              />
+                              {row.contentType === 'carousel' && row.imageUrls.length > 1 && (
+                                <span className="absolute right-0.5 bottom-0.5 rounded bg-[#0f172a]/70 px-1 text-[9px] font-semibold text-white">
+                                  ×{row.imageUrls.length}
+                                </span>
+                              )}
+                            </>
+                          )
+                        }
+
+                        if (row.contentType === 'video_script') {
+                          return (
+                            <CONTENT_TYPE_META.video_script.icon
+                              className="size-4.5 text-muted-foreground"
+                              strokeWidth={1.6}
+                            />
+                          )
+                        }
+
+                        return null
+                      })()}
                     </div>
                   </td>
                   <td className="max-w-0 px-3 py-3 align-middle">
@@ -296,14 +325,23 @@ export function ContentHistory({
                       <Button
                         variant="outline"
                         size="icon-sm"
-                        title="Publish or re-schedule this draft"
+                        title={
+                          row.contentType === 'video_script'
+                            ? 'Mark as posted'
+                            : 'Publish or re-schedule this draft'
+                        }
                         onClick={() =>
-                          setPublishTarget({
-                            id: row.id,
-                            label: `Draft #${row.id}`,
-                            caption: row.caption,
-                            imageUrl: row.imageUrl,
-                          })
+                          row.contentType === 'video_script'
+                            ? setMarkPostedTarget({ id: row.id, label: `Draft #${row.id}` })
+                            : setPublishTarget({
+                                id: row.id,
+                                label: `Draft #${row.id}`,
+                                caption: row.caption,
+                                imageUrl:
+                                  row.contentType === 'carousel'
+                                    ? (row.imageUrls[0] ?? null)
+                                    : row.imageUrl,
+                              })
                         }
                       >
                         <RefreshCwIcon />
@@ -360,21 +398,33 @@ export function ContentHistory({
 
           {selected && (
             <div className="flex flex-col gap-4">
-              <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-muted">
-                {selected.imageUrl ? (
-                  <Image
-                    src={selected.imageUrl}
-                    alt=""
-                    fill
-                    sizes="480px"
-                    className="object-contain"
-                  />
-                ) : (
-                  <div className="flex size-full items-center justify-center">
-                    <span className="text-xs text-muted-foreground">No image</span>
-                  </div>
-                )}
-              </div>
+              {selected.contentType === 'video_script' ? (
+                <div className="max-h-64 overflow-y-auto rounded-lg border border-border-subtle bg-background p-3.5">
+                  <p className="text-[13px] leading-relaxed whitespace-pre-line">
+                    {selected.script || 'No script recorded.'}
+                  </p>
+                </div>
+              ) : selected.contentType === 'carousel' ? (
+                <div className="relative aspect-square w-full overflow-hidden rounded-lg">
+                  <CarouselViewer images={selected.imageUrls} label={`Draft #${selected.id}`} />
+                </div>
+              ) : (
+                <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-muted">
+                  {selected.imageUrl ? (
+                    <Image
+                      src={selected.imageUrl}
+                      alt=""
+                      fill
+                      sizes="480px"
+                      className="object-contain"
+                    />
+                  ) : (
+                    <div className="flex size-full items-center justify-center">
+                      <span className="text-xs text-muted-foreground">No image</span>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <p className="text-sm leading-relaxed whitespace-pre-line">
                 {selected.caption}
@@ -402,6 +452,12 @@ export function ContentHistory({
         target={publishTarget}
         connected={connected}
         onClose={() => setPublishTarget(null)}
+      />
+
+      <MarkPostedModal
+        userId={userId}
+        target={markPostedTarget}
+        onClose={() => setMarkPostedTarget(null)}
       />
     </div>
   )

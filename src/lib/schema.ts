@@ -31,11 +31,20 @@ export const drafts = pgTable('drafts', {
   id: serial('id').primaryKey(),
   userId: integer('user_id').notNull(),
   brandProfileId: integer('brand_profile_id').notNull(),
+  // single_image | carousel | video_script — see CONTENT_TYPES below.
+  // Defaults to single_image so existing rows (predating this column) stay valid.
+  contentType: text('content_type').default('single_image').notNull(),
   imageUrl: text('image_url'),
+  // JSON array of slide image URLs, only populated when contentType is
+  // 'carousel'. Same convention as hashtags below — one caption for the whole
+  // carousel, no per-slide text.
+  imageUrls: text('image_urls'),
   caption: text('caption'),
   hashtags: text('hashtags'), // stored as JSON.stringify array by n8n
   // Same JSON-array-in-text convention as hashtags, e.g. ["instagram","facebook"].
   platforms: text('platforms'),
+  // Structured filming script text, only populated when contentType is video_script.
+  script: text('script'),
   // draft | scheduled | published | failed — see DRAFT_STATUSES below.
   status: text('status').default('draft').notNull(),
   scheduledAt: timestamp('scheduled_at'),
@@ -76,6 +85,10 @@ export type AccountStatus = (typeof ACCOUNT_STATUSES)[number]
 
 export const DRAFT_STATUSES = ['draft', 'scheduled', 'published', 'failed'] as const
 export type DraftStatus = (typeof DRAFT_STATUSES)[number]
+
+// See CONTENT_TYPE_META in components/content-type.tsx for picker labels/icons.
+export const CONTENT_TYPES = ['single_image', 'carousel', 'video_script'] as const
+export type ContentType = (typeof CONTENT_TYPES)[number]
 
 export const TONE_OPTIONS = [
   'Casual',
